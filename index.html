@@ -277,6 +277,26 @@ input.tgl:checked::before{transform:translateX(20px)}
 .pr-val{font-size:20px;white-space:nowrap}
 .map-row{padding:8px 0;border-top:1px solid #2b2f39;font-size:14.5px}
 .li .delta{margin-left:4px}
+/* fotos de actividades */
+.flabel{margin-top:14px;font-size:14px;color:var(--muted);font-weight:600}
+.aphotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.aph{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--card2);flex-shrink:0}
+.aph img{width:100%;height:100%;object-fit:cover;display:block}
+.aph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:0;display:grid;place-items:center}
+label.aph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;border:1.5px dashed #3a3f4a;background:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+label.aph.add svg{width:24px;height:24px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:14px}
+.gal img,.gal i{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--card2)}
+.gal.one{grid-template-columns:1fr}
+.gal.one img{aspect-ratio:4/3}
+.fgal{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.fgal img,.fgal i{width:96px;height:96px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--card2);display:block}
+.fgal.one img,.fgal.one i{width:100%;height:auto;aspect-ratio:4/3}
+.thumb img{width:46px;height:46px;border-radius:10px;object-fit:cover;display:block}
+.av.pic{background-size:cover;background-position:center}
+.av-edit{position:relative;cursor:pointer;margin:0;display:block}
+.av-edit .cam{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--accent);display:grid;place-items:center;border:2px solid var(--bg)}
+.av-edit .cam svg{width:11px;height:11px;color:#fff}
 /* amigos */
 .av{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 45%,#000))}
 .av.big{width:58px;height:58px;font-size:24px}
@@ -471,7 +491,7 @@ function compressImage(file, max = 1000, q = .75) {
     img.src = url;
   });
 }
-const usedPhotoIds = () => new Set(S.routines.flatMap(r => r.exercises.map(e => e.photoId).filter(Boolean)));
+const usedPhotoIds = () => new Set(S.routines.flatMap(r => r.exercises.map(e => e.photoId).filter(Boolean)).concat(S.activities.flatMap(a => a.photos || [])));
 function gcPhotos(extraKeep) {
   const keep = usedPhotoIds(); (extraKeep || []).forEach(id => keep.add(id));
   Object.keys(PHOTOS).forEach(id => { if (!keep.has(id)) { delete PHOTOS[id]; PhotoDB.del(id).catch(() => {}); } });
@@ -610,7 +630,8 @@ function render() {
 function actRow(a) {
   const t = typeOf(a);
   const title = esc(a.run && a.run.name ? a.run.name : a.stravaName || t.name) + (a.planned ? '<span class="tag">Planificada</span>' : '');
-  const thumb = a.run && a.run.polyline ? `<div class="thumb">${routeSVG(a.run.polyline, t.color, 46, 46, 2.5)}</div>` : '';
+  const ph0 = (a.photos || []).find(id => PHOTOS[id]);
+  const thumb = ph0 ? `<div class="thumb"><img src="${PHOTOS[ph0]}" alt=""></div>` : a.run && a.run.polyline ? `<div class="thumb">${routeSVG(a.run.polyline, t.color, 46, 46, 2.5)}</div>` : '';
   return `<button class="act${a.planned ? ' planned' : ''}" style="--c:${t.color}" onclick="App.show('${a.id}')"><div class="ico">${iconFor(t)}</div><div class="tx"><b>${title}</b><span>${esc(actSub(a))}</span></div>${thumb}</button>`;
 }
 function actSub(a) {
@@ -763,6 +784,10 @@ function formHTML() {
   } else {
     h += `<label>Duración (minutos)<input inputmode="numeric" value="${d.duration || ''}" placeholder="Ej. 45" oninput="App.dv('duration',this.value)"></label>`;
   }
+  if (!d.planned) {
+    const ph = (d.photos || []).filter(id => PHOTOS[id]);
+    h += `<div class="flabel">Fotos <span style="font-weight:500">(opcional)</span></div><div class="aphotos">${ph.map((id, i) => `<div class="aph"><img src="${PHOTOS[id]}" alt="" onclick="App.viewPhoto('${id}','')"><button onclick="App.aphotoDel(${i})" aria-label="Quitar foto">✕</button></div>`).join('')}${ph.length < 6 ? `<label class="aph add">${CAM_ICON}<span>Añadir</span><input type="file" accept="image/*" multiple hidden onchange="App.aphoto(this)"></label>` : ''}</div>`;
+  }
   h += `<label>Notas<textarea placeholder="${d.planned ? 'Dónde, con quién…' : 'Cómo te has sentido, con quién has jugado…'}" oninput="App.dv('notes',this.value)">${esc(d.notes || '')}</textarea></label>
   <button class="btn" onclick="App.saveDraft()">${d.planned ? 'Guardar planificada' : d._completing ? 'Guardar como hecha' : 'Guardar'}</button>
   ${d.id ? `<button class="btn danger" onclick="App.delAct('${d.id}')">Eliminar actividad</button>` : ''}`;
@@ -839,6 +864,8 @@ function detailHTML(a) {
     if (a.partners && a.partners.length) h += `<div class="kv"><span>Compañeros</span><b>${esc(a.partners.join(', '))}</b></div>`;
     if (a.rivals && a.rivals.length) h += `<div class="kv"><span>Rivales</span><b>${esc(a.rivals.join(', '))}</b></div>`;
   }
+  const gph = (a.photos || []).filter(id => PHOTOS[id]);
+  if (gph.length) h += `<div class="gal${gph.length === 1 ? ' one' : ''}">${gph.map(id => `<img src="${PHOTOS[id]}" alt="" onclick="App.viewPhoto('${id}','')">`).join('')}</div>`;
   if (a.stravaId) h += `<a class="btn ghost" style="text-decoration:none" href="https://www.strava.com/activities/${a.stravaId}" target="_blank" rel="noopener">Ver en Strava</a>`;
   if (a.notes) h += `<div class="notes">${esc(a.notes)}</div>`;
   h += `<button class="btn ghost" onclick="App.edit('${a.id}')">Editar</button>`;
@@ -1513,14 +1540,32 @@ function sbClient() {
   });
   return sbP;
 }
-const SOC = { ready: false, user: null, me: null, follows: [], people: {}, feed: [], kudos: [], loading: false, err: '', results: null, q: '', friend: null, fMonth: '', fSel: '', fActs: {}, view: null };
+const SOC = { fTab: 'cal', urls: {}, ready: false, user: null, me: null, follows: [], people: {}, feed: [], kudos: [], loading: false, err: '', results: null, q: '', friend: null, fMonth: '', fSel: '', fActs: {}, view: null };
 if (!S.social) S.social = { share: 'all', planned: true, notes: false, routes: false };
+if (S.social.photos === undefined) S.social.photos = true;
 
 const AV_COLORS = ['#ff5a36', '#2ec4b6', '#4361ee', '#a3e635', '#ff9f0a', '#c06cff', '#ff4d8d', '#22d3ee'];
 function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function avatar(p, big) {
   const n = (p && (p.name || p.username)) || '?', c = AV_COLORS[parseInt(hashStr(p ? p.username || '' : ''), 36) % AV_COLORS.length];
+  if (p && p.avatar) return `<span class="av pic${big ? ' big' : ''}" style="--c:${c};background-image:url('${esc(p.avatar)}')"></span>`;
   return `<span class="av${big ? ' big' : ''}" style="--c:${c}">${esc(n.trim()[0].toUpperCase())}</span>`;
+}
+const myAvatarEdit = () => `<label class="av-edit">${avatar(SOC.me, true)}<span class="cam">${CAM_ICON}</span><input type="file" accept="image/*" hidden onchange="App.avatarPick(this)"></label>`;
+const BUCKET = 'act-photos';
+const phPath = (owner, id) => `${owner}/${id}.jpg`;
+async function signPaths(paths) {
+  const need = [...new Set(paths)].filter(x => !SOC.urls[x] || SOC.urls[x].exp < Date.now());
+  for (let i = 0; i < need.length; i += 100) {
+    const { data, error } = await sb.storage.from(BUCKET).createSignedUrls(need.slice(i, i + 100), 3600);
+    if (error || !data) continue;
+    data.forEach(r => { if (r.signedUrl && r.path) SOC.urls[r.path] = { u: r.signedUrl, exp: Date.now() + 3300e3 }; });
+  }
+}
+const urlOf = path => SOC.urls[path] ? SOC.urls[path].u : '';
+function friendGal(owner, a, cls) {
+  const ids = a.photos || []; if (!ids.length) return '';
+  return `<div class="${cls}${ids.length === 1 ? ' one' : ''}">${ids.map(id => { const u = urlOf(phPath(owner, id)); return u ? `<img src="${esc(u)}" alt="" loading="lazy" onclick="event.stopPropagation();App.viewURL(this.src)" onerror="this.remove()">` : '<i></i>'; }).join('')}</div>`;
 }
 const pName = p => esc(p && (p.name || p.username) || 'Usuario');
 function relDay(ds) {
@@ -1549,6 +1594,8 @@ function pubAct(a) {
   delete p.created;
   if (!c.notes) delete p.notes;
   if (p.run && !c.routes) delete p.run.polyline;
+  if (!c.photos || !p.photos || !p.photos.length) delete p.photos;
+  else p.photos = p.photos.filter(id => PHOTOS[id]);
   return p;
 }
 const pubTypes = () => S.types.map(({ id, name, color, kind, icon, emoji, goals }) => ({ id, name, color, kind, icon, emoji, goals }));
@@ -1562,6 +1609,20 @@ async function cloudSync() {
   try {
     const me = SOC.user.id, want = {};
     for (const a of S.activities) { const p = pubAct(a); if (!p) continue; p.h = hashStr(JSON.stringify(p)); want[a.id] = p; }
+    try {
+      const needPh = new Set(Object.values(want).flatMap(p => p.photos || []));
+      const { data: files, error: le } = await sb.storage.from(BUCKET).list(me, { limit: 1000 });
+      if (le) throw le;
+      const remote = new Set(files.map(f => f.name.replace(/\.jpg$/, '')));
+      for (const id of needPh) {
+        if (remote.has(id)) continue;
+        const blob = await (await fetch(PHOTOS[id])).blob();
+        const { error } = await sb.storage.from(BUCKET).upload(phPath(me, id), blob, { contentType: 'image/jpeg', upsert: false });
+        if (error && !/exists|Duplicate/i.test(error.message || '')) throw error;
+      }
+      const gone = [...remote].filter(id => !needPh.has(id)).map(id => phPath(me, id));
+      for (let i = 0; i < gone.length; i += 100) await sb.storage.from(BUCKET).remove(gone.slice(i, i + 100));
+    } catch (e) { console.warn('fotos', e); Object.values(want).forEach(p => { delete p.photos; p.h = hashStr(JSON.stringify({ ...p, h: undefined })); }); }
     const have = {};
     for (let from = 0; ; from += 1000) {
       const { data, error } = await sb.from('activities').select('id,h:data->>h').eq('user_id', me).range(from, from + 999);
@@ -1613,7 +1674,7 @@ async function loadSocial() {
     const ids = [...new Set(f.data.flatMap(x => [x.follower, x.followee]).filter(id => id !== me))];
     SOC.people = {};
     if (ids.length) {
-      const p = await sb.from('profiles').select('id,username,name,types,share,approve').in('id', ids);
+      const p = await sb.from('profiles').select('id,username,name,types,share,approve,avatar').in('id', ids);
       if (p.error) throw p.error;
       p.data.forEach(x => SOC.people[x.id] = x);
     }
@@ -1624,6 +1685,7 @@ async function loadSocial() {
       const a = await sb.from('activities').select('user_id,id,date,data,updated_at').in('user_id', fol).gte('date', from).lte('date', today()).order('date', { ascending: false }).order('updated_at', { ascending: false }).limit(150);
       if (a.error) throw a.error;
       SOC.feed = a.data.filter(r => !r.data.planned);
+      try { await signPaths(SOC.feed.flatMap(r => (r.data.photos || []).map(id => phPath(r.user_id, id)))); } catch (e) {}
       if (SOC.feed.length) {
         const k = await sb.from('kudos').select('owner,act_id,user_id').in('act_id', SOC.feed.map(r => r.id));
         if (!k.error) SOC.kudos = k.data;
@@ -1660,7 +1722,7 @@ function viewFriends() {
       <button class="btn" onclick="App.auth('signup')">Crear cuenta</button><button class="btn ghost" onclick="App.auth('login')">Ya tengo cuenta</button></div>`;
   }
   if (!SOC.me && !SOC.loading) return h + `<div class="empty-box">No se ha encontrado tu perfil.<br><button class="btn sm ghost" style="margin:10px auto 0" onclick="App.friendsRefresh()">Reintentar</button></div>`;
-  h += `<div class="me-row">${avatar(SOC.me)}<div style="flex:1"><b>${pName(SOC.me)}</b><div class="muted small">@${esc(SOC.me ? SOC.me.username : '')} · ${followers().length} seguidores · ${following().length} siguiendo</div></div></div>`;
+  h += `<div class="me-row">${myAvatarEdit()}<div style="flex:1"><b>${pName(SOC.me)}</b><div class="muted small">@${esc(SOC.me ? SOC.me.username : '')} · ${followers().length} seguidores · ${following().length} siguiendo</div></div></div>`;
   h += `<div class="search"><input id="fq" placeholder="Buscar amigos por nombre o usuario" value="${esc(SOC.q)}" autocomplete="off" autocapitalize="none" onkeydown="if(event.key==='Enter')App.fSearch()"><button class="btn sm" onclick="App.fSearch()">Buscar</button></div>`;
   if (SOC.results) {
     h += `<h3>Resultados</h3>` + (SOC.results.length ? SOC.results.map(p => personRow(p)).join('') : `<div class="empty-box">No hay nadie con ese nombre.<br><span class="small">Pídele a tu amigo su nombre de usuario.</span></div>`);
@@ -1676,7 +1738,7 @@ function viewFriends() {
   else if (SOC.loading && !SOC.feed.length) h += `<div class="empty-box"><span class="spin"></span></div>`;
   else if (!fol.length) h += `<div class="empty-box">Todavía no sigues a nadie.<br>Busca a tus amigos por su nombre de usuario.</div>`;
   else if (!SOC.feed.length) h += `<div class="empty-box">Tus amigos no han registrado nada en las últimas semanas.</div>`;
-  else h += SOC.feed.map(r => { const p = SOC.people[r.user_id] || {}; return `<div class="fcard"><div class="fhead tap" onclick="App.friend('${r.user_id}')">${avatar(p)}<div><b>${pName(p)}</b><span>${relDay(r.date)}${r.data.time ? ' · ' + esc(r.data.time) : ''}</span></div></div>${feedActRow(r)}<div class="krow2">${kudoBtn(r.user_id, r.id)}</div></div>`; }).join('');
+  else h += SOC.feed.map(r => { const p = SOC.people[r.user_id] || {}; return `<div class="fcard"><div class="fhead tap" onclick="App.friend('${r.user_id}')">${avatar(p)}<div><b>${pName(p)}</b><span>${relDay(r.date)}${r.data.time ? ' · ' + esc(r.data.time) : ''}</span></div></div>${feedActRow(r)}${friendGal(r.user_id, r.data, 'fgal')}<div class="krow2">${kudoBtn(r.user_id, r.id)}</div></div>`; }).join('');
   return h;
 }
 function personRow(p) {
@@ -1712,12 +1774,24 @@ function friendHTML() {
   h += `<div class="cal-head" style="margin-top:16px"><h1 style="font-size:22px">${ymLabel(SOC.fMonth)}</h1>
     <button class="nav" onclick="App.fMonth(-1)" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav" onclick="App.fMonth(1)" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  h += `<div class="seg" style="margin:0 0 12px"><button class="${SOC.fTab === 'cal' ? 'on' : ''}" onclick="App.fTabSet('cal')">Calendario</button><button class="${SOC.fTab === 'sum' ? 'on' : ''}" onclick="App.fTabSet('sum')">Resumen</button></div>`;
+  if (SOC.fTab === 'sum') return h + friendSummaryHTML(id) + (p.share === 'calendar' ? `<p class="small muted" style="text-align:center">${pName(p)} solo comparte su calendario, sin detalles.</p>` : '') + friendFoot(id);
   if (!acts) return h + `<div class="empty-box"><span class="spin"></span></div>` + friendFoot(id);
   h += `<div class="chips">${cal.chips || '<span class="muted small">Sin actividades este mes.</span>'}</div><div class="grid fgrid">${cal.cells}</div>
   <div class="day-title"><h2>${SOC.fSel === td ? 'Hoy' : fmtLong(SOC.fSel)}</h2></div>
   ${cal.sel || `<div class="empty-box">Nada este día.</div>`}`;
   if (p.share === 'calendar') h += `<p class="small muted" style="text-align:center">${pName(p)} solo comparte su calendario, sin detalles.</p>`;
   return h + friendFoot(id);
+}
+function friendSummaryHTML(id) {
+  const p = SOC.people[id] || {}, ym = SOC.fMonth, prev = addMonths(ym, -1);
+  if (!SOC.fActs[ym] || !SOC.fActs[prev]) return `<div class="empty-box"><span class="spin"></span></div>`;
+  const o = { a: S.activities, t: S.types, g: S.goals };
+  S.activities = SOC.fActs[ym].concat(SOC.fActs[prev]); S.types = p.types || []; S.goals = [];
+  let h;
+  try { h = summaryHTML(ym); } finally { S.activities = o.a; S.types = o.t; S.goals = o.g; }
+  return h.replace(/ onclick="App\.sportStats\('[^']*'\)"/g, '').replace(/(class="tcard[^"]*) tap/g, '$1')
+    .replace(/App\.show\('([^']*)'\)/g, `App.fShow('${id}','$1')`);
 }
 function friendFoot(id) { return `<button class="btn danger" style="margin-top:24px" onclick="App.fUnfollow('${id}', true)">Dejar de seguir</button>`; }
 function friendDetailHTML(owner, a) {
@@ -1728,6 +1802,7 @@ function friendDetailHTML(owner, a) {
     .replace(/ <span style="color:var\(--accent\);text-transform:none;letter-spacing:0">· ver progreso ›<\/span>/g, '')
     .replace('<button class="link" onclick="App.close()">Cerrar</button>', `<button class="link" onclick="App.fBack()">‹ Volver</button>`);
   h = h.replace('<h2 style="margin:6px 0 2px">', `<div class="fhead" style="margin:10px 0 4px">${avatar(p)}<div><b>${pName(p)}</b><span>@${esc(p.username || '')}</span></div></div><h2 style="margin:6px 0 2px">`);
+  h += friendGal(owner, a, 'gal');
   if (!a.planned && p.share !== 'calendar') h += `<div class="krow2" style="margin-top:14px">${kudoBtn(owner, a.id)}</div>`;
   return h;
 }
@@ -1750,12 +1825,13 @@ function privacyHTML() {
   return `<div class="grab"></div><div class="sh-head"><b>Privacidad</b><button class="link" onclick="App.close()">Cerrar</button></div>
   <label>Qué ven tus seguidores<select onchange="App.socSet('share',this.value)">${opt('all', 'Todo (actividades con detalles)')}${opt('calendar', 'Solo el calendario (sin detalles)')}${opt('none', 'Nada')}</select></label>
   ${c.share !== 'none' ? tg('planned', 'Actividades planificadas', 'Para que sepan cuándo vas a entrenar', c.planned) : ''}
-  ${c.share === 'all' ? tg('notes', 'Notas', '', c.notes) + tg('routes', 'Mapa de las carreras', 'Ojo: puede mostrar dónde vives', c.routes) : ''}
+  ${c.share === 'all' ? tg('photos', 'Fotos de las actividades', '', c.photos) + tg('notes', 'Notas', '', c.notes) + tg('routes', 'Mapa de las carreras', 'Ojo: puede mostrar dónde vives', c.routes) : ''}
   ${tg('approve', 'Aprobar seguidores', 'Si lo quitas, cualquiera podrá seguirte sin pedir permiso', SOC.me ? SOC.me.approve : true, 'App.socApprove(this.checked)')}
   <p class="small muted">El peso corporal y las fotos de las máquinas nunca se comparten.</p>
   <h3>Seguidores · ${fl.length}</h3>
   ${fl.length ? fl.map(id => { const p = SOC.people[id] || {}; return `<div class="prow">${avatar(p)}<div class="pt"><b>${pName(p)}</b><span>@${esc(p.username || '')}</span></div><button class="btn sm ghost" onclick="App.fReject('${id}', true)">Quitar</button></div>`; }).join('') : '<p class="small muted">Nadie te sigue todavía.</p>'}
   <h3>Cuenta</h3>
+  <div class="row" style="margin-bottom:10px">${myAvatarEdit()}<div style="flex:1"><b>Foto de perfil</b><div class="small muted">Toca la foto para cambiarla</div></div>${SOC.me && SOC.me.avatar ? `<button class="btn sm ghost" style="margin:0" onclick="App.avatarDel()">Quitar</button>` : ''}</div>
   <p class="small muted" style="margin:0">Conectado como ${esc(SOC.user ? SOC.user.email : '')}</p>
   <button class="btn ghost" onclick="App.logout()">Cerrar sesión</button>
   <button class="btn danger" onclick="App.deleteAccount()">Borrar mi cuenta de amigos</button>
@@ -1810,6 +1886,9 @@ const AppSocial = {
   },
   async deleteAccount() {
     if (!await ask('¿Borrar tu cuenta de amigos? Se elimina tu perfil, a quién sigues y todo lo que has compartido. No se puede deshacer. Tus datos de este iPhone no se tocan.', 'Borrar cuenta')) return;
+    try {
+      for (const b of [BUCKET, 'avatars']) { const { data } = await sb.storage.from(b).list(SOC.user.id, { limit: 1000 }); if (data && data.length) await sb.storage.from(b).remove(data.map(f => `${SOC.user.id}/${f.name}`)); }
+    } catch (e) {}
     const { error } = await sb.rpc('delete_me');
     if (error) return toast(sbErr(error));
     try { await sb.auth.signOut(); } catch (e) {}
@@ -1820,7 +1899,7 @@ const AppSocial = {
     const raw = ($('#fq').value || '').trim(); SOC.q = raw;
     const q = raw.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_.áéíóúüñ ]/gi, '');
     if (q.length < 2) { SOC.results = null; render(); return toast('Escribe al menos 2 letras'); }
-    const { data, error } = await sb.from('profiles').select('id,username,name,types,share,approve').or(`username.ilike.${q}%,name.ilike.%${q}%`).neq('id', SOC.user.id).limit(20);
+    const { data, error } = await sb.from('profiles').select('id,username,name,types,share,approve,avatar').or(`username.ilike.${q}%,name.ilike.%${q}%`).neq('id', SOC.user.id).limit(20);
     if (error) return toast(sbErr(error));
     data.forEach(p => SOC.people[p.id] = { ...SOC.people[p.id], ...p });
     SOC.results = data; render();
@@ -1859,12 +1938,15 @@ const AppSocial = {
     SOC.friend = id; SOC.fMonth = today().slice(0, 7); SOC.fSel = today(); SOC.fActs = {};
     SOC.view = 'friend'; openSheet(friendHTML());
     await AppSocial.fLoadMonth();
+    if (SOC.fTab === 'sum') AppSocial.fLoadMonth(addMonths(SOC.fMonth, -1));
   },
-  async fLoadMonth() {
-    const id = SOC.friend, ym = SOC.fMonth, [y, m] = ym.split('-').map(Number);
+  fTabSet(t) { SOC.fTab = t; refreshSheet(friendHTML()); if (t === 'sum') AppSocial.fLoadMonth(addMonths(SOC.fMonth, -1)); },
+  async fLoadMonth(ymArg) {
+    const id = SOC.friend, ym = ymArg || SOC.fMonth, [y, m] = ym.split('-').map(Number);
     if (!SOC.fActs[ym]) {
       const { data, error } = await sb.from('activities').select('id,date,data').eq('user_id', id).gte('date', ym + '-01').lte('date', `${ym}-${pad(new Date(y, m, 0).getDate())}`);
       if (error) { toast(sbErr(error)); SOC.fActs[ym] = []; } else SOC.fActs[ym] = data.map(r => r.data);
+      try { await signPaths(SOC.fActs[ym].flatMap(a => (a.photos || []).map(pid => phPath(id, pid)))); } catch (e) {}
       if (SOC.fActs[ym].length) {
         const k = await sb.from('kudos').select('owner,act_id,user_id').eq('owner', id).in('act_id', SOC.fActs[ym].map(a => a.id));
         if (!k.error) { SOC.kudos = SOC.kudos.filter(x => x.owner !== id || !SOC.fActs[ym].some(a => a.id === x.act_id)).concat(k.data); }
@@ -1872,7 +1954,7 @@ const AppSocial = {
     }
     if (SOC.view === 'friend' && SOC.friend === id) refreshSheet(friendHTML());
   },
-  fMonth(d) { SOC.fMonth = addMonths(SOC.fMonth, d); SOC.fSel = SOC.fMonth === today().slice(0, 7) ? today() : SOC.fMonth + '-01'; refreshSheet(friendHTML()); AppSocial.fLoadMonth(); },
+  fMonth(d) { SOC.fMonth = addMonths(SOC.fMonth, d); SOC.fSel = SOC.fMonth === today().slice(0, 7) ? today() : SOC.fMonth + '-01'; refreshSheet(friendHTML()); AppSocial.fLoadMonth().then(() => { if (SOC.fTab === 'sum') AppSocial.fLoadMonth(addMonths(SOC.fMonth, -1)); }); },
   fDay(ds) { SOC.fSel = ds; refreshSheet(friendHTML()); },
   fShow(owner, id) {
     let a = null;
@@ -1904,6 +1986,30 @@ const AppSocial = {
     el.innerHTML = kudoBtn(owner, id);
   },
   privacy() { SOC.view = 'privacy'; openSheet(privacyHTML()); },
+  async avatarPick(inp) {
+    const f = inp.files[0]; inp.value = ''; if (!f || !SOC.user) return;
+    toast('Subiendo foto…');
+    try {
+      const me = SOC.user.id, data = await compressImage(f, 400, .82), blob = await (await fetch(data)).blob();
+      const path = `${me}/a-${Date.now()}.jpg`;
+      const up = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+      const { error } = await sb.from('profiles').update({ avatar: url }).eq('id', me);
+      if (error) throw error;
+      const { data: old } = await sb.storage.from('avatars').list(me, { limit: 100 });
+      const rm = (old || []).map(o => `${me}/${o.name}`).filter(x => x !== path);
+      if (rm.length) sb.storage.from('avatars').remove(rm);
+      SOC.me.avatar = url; render(); if (SOC.view === 'privacy' && $('#sheet').classList.contains('on')) refreshSheet(privacyHTML());
+      toast('Foto de perfil actualizada');
+    } catch (e) { toast(sbErr(e)); }
+  },
+  async avatarDel() {
+    const me = SOC.user.id, { error } = await sb.from('profiles').update({ avatar: null }).eq('id', me);
+    if (error) return toast(sbErr(error));
+    try { const { data } = await sb.storage.from('avatars').list(me, { limit: 100 }); if (data && data.length) await sb.storage.from('avatars').remove(data.map(o => `${me}/${o.name}`)); } catch (e) {}
+    SOC.me.avatar = null; render(); refreshSheet(privacyHTML());
+  },
   socSet(k, v) { S.social[k] = v; save(); refreshSheet(privacyHTML()); cloudSync(); toast('Guardado. Se actualiza en unos segundos'); },
   async socApprove(v) {
     const { error } = await sb.from('profiles').update({ approve: v }).eq('id', SOC.user.id);
@@ -1968,6 +2074,7 @@ const App = {
     const planned = !!d.planned;
     const a = { id: d.id || uid(), typeId: d.typeId, date: d.date, time: d.time || '', notes: (d.notes || '').trim(), created: d.created || Date.now() };
     if (planned) a.planned = true;
+    if (!planned && d.photos && d.photos.length) a.photos = d.photos.filter(id => PHOTOS[id]);
     if (d.stravaId) { a.stravaId = d.stravaId; a.stravaName = d.stravaName; if (d.hr) a.hr = d.hr; }
     if (t.kind !== 'run') a.duration = num(d.duration) || 0;
     if (t.kind === 'gym') {
@@ -2057,6 +2164,20 @@ const App = {
     } catch (e) { toast('No se pudo guardar la foto'); }
   },
   rphotoDel(i) { delete rdraft.exercises[i].photoId; refreshSheet(routineHTML()); },
+  async aphoto(inp) {
+    const files = [...inp.files]; inp.value = ''; if (!files.length || !draft) return;
+    draft.photos = (draft.photos || []).filter(id => PHOTOS[id]);
+    const room = 6 - draft.photos.length;
+    if (files.length > room) toast(`Máximo 6 fotos por actividad`);
+    toast('Procesando foto…');
+    for (const f of files.slice(0, Math.max(0, room))) {
+      try { const data = await compressImage(f, 1280, .78), id = uid(); await PhotoDB.put(id, data); PHOTOS[id] = data; draft.photos.push(id); }
+      catch (e) { toast('No se pudo añadir una foto'); }
+    }
+    keepDraft(); refreshSheet(formHTML());
+  },
+  aphotoDel(i) { const ph = (draft.photos || []).filter(id => PHOTOS[id]); ph.splice(i, 1); draft.photos = ph; keepDraft(); refreshSheet(formHTML()); },
+  viewURL(u) { const v = $('#photoView'); if (!u) return; v.querySelector('img').src = u; v.querySelector('b').textContent = ''; v.classList.add('on'); },
   viewPhoto(id, title) {
     const v = $('#photoView'); if (!PHOTOS[id]) return;
     v.querySelector('img').src = PHOTOS[id]; v.querySelector('b').textContent = title || ''; v.classList.add('on');
