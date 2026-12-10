@@ -44,7 +44,7 @@ h3{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;le
 
 /* calendar */
 .cal-head{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
-.cal-head h1{margin:0;flex:1;text-transform:capitalize;font-size:28px}
+.cal-head h1{margin:0;flex:1;text-transform:capitalize;font-size:min(28px,6.6vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{width:38px;height:38px;border-radius:12px;background:var(--card);border:0;display:grid;place-items:center}
 .nav svg{width:18px;height:18px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -277,6 +277,35 @@ input.tgl:checked::before{transform:translateX(20px)}
 .pr-val{font-size:20px;white-space:nowrap}
 .map-row{padding:8px 0;border-top:1px solid #2b2f39;font-size:14.5px}
 .li .delta{margin-left:4px}
+/* amigos */
+.av{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 45%,#000))}
+.av.big{width:58px;height:58px;font-size:24px}
+.me-row{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.search{display:flex;gap:8px;align-items:center}
+.search .btn{margin:0;padding:12px 14px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.sheet .prow{background:var(--card2)}
+.prow .btn{margin:0}
+.pt{flex:1;min-width:0;display:flex;flex-direction:column}
+.pt span,.fhead span{color:var(--muted);font-size:13px}
+.avs{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.avs button{background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:600;min-width:58px}
+.fcard{background:var(--card);border-radius:18px;padding:12px 12px 8px;margin-bottom:10px}
+.fcard .act{background:var(--card2);margin:10px 0 0}
+.fhead{display:flex;align-items:center;gap:10px}
+.fhead>div{display:flex;flex-direction:column}
+.krow2{display:flex;justify-content:flex-end;padding-top:6px}
+.kudo{background:var(--card2);border:0;border-radius:999px;padding:6px 14px;font-size:16px;color:var(--text);filter:grayscale(1);opacity:.75}
+.kudo.on{filter:none;opacity:1;background:color-mix(in srgb,#ff9f0a 22%,var(--card2))}
+.kudo b{font-size:14px;margin-left:2px}
+.krow{padding:7px 0;font-size:14.5px;border-top:1px solid var(--line)}
+.krow:first-child{border-top:0}
+.hero-f{text-align:center;padding:24px 18px 18px}
+.hero-f .hf-ico{font-size:46px;margin-bottom:6px}
+.hero-f b{font-size:19px}
+.fgrid .day{background:var(--card2)}
+.sheet .chip{background:var(--card2)}
+.celebrate{text-align:center;padding:6px 4px}
 /* fotos */
 .pthumb{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--line);border:0;padding:0;display:block}
 .pthumb.sm{width:30px;height:30px;border-radius:8px}
@@ -308,8 +337,8 @@ label.pbtn svg{width:18px;height:18px}
   <button class="tab" data-tab="cal" onclick="App.tab('cal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
   <button class="tab" data-tab="routines" onclick="App.tab('routines')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Rutinas</button>
   <button class="fab" onclick="App.add()" aria-label="Registrar actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="tab" data-tab="friends" onclick="App.friendsTab()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.6c2.4.1 4 1.5 4.5 4.4"/></svg>Amigos</button>
   <button class="tab" data-tab="stats" onclick="App.tab('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Resumen</button>
-  <button class="tab" data-tab="settings" onclick="App.tab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>Ajustes</button>
 </nav>
 
 <div class="scrim" id="scrim" onclick="App.close()"></div>
@@ -405,7 +434,7 @@ function load() {
 let S = load();
 S.types.forEach(t => { if (!t.icon && !t.emoji) t.icon = DEFAULT_ICON[t.id] || KIND_ICON[t.kind] || 'bolt'; if (t.goals === undefined && (t.id === 'fsala' || t.id === 'f7')) t.goals = true; });
 if (!S.firstUse) S.firstUse = Date.now();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar: almacenamiento lleno'); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar: almacenamiento lleno'); } try { scheduleCloud(); } catch (e) {} }
 const typeById = id => S.types.find(t => t.id === id);
 const typeOf = a => typeById(a.typeId) || { id: '?', name: 'Tipo borrado', color: '#666a73', kind: a.run ? 'run' : a.gym ? 'gym' : 'other' };
 const actMinutes = a => a.run ? (a.run.movingTime || 0) / 60 : (a.duration || 0);
@@ -574,7 +603,7 @@ function mountMap(poly, color) {
 /* ---------- render principal ---------- */
 function render() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === ui.tab));
-  $('#view').innerHTML = ({ cal: viewCal, routines: viewRoutines, stats: viewStats, settings: viewSettings })[ui.tab]();
+  $('#view').innerHTML = ({ cal: viewCal, routines: viewRoutines, stats: viewStats, settings: viewSettings, friends: viewFriends })[ui.tab]();
   if (ui.tab === 'cal') bindSwipe();
 }
 
@@ -628,6 +657,7 @@ function viewCal() {
     <h1>${ymLabel(ui.month)}</h1>
     <button class="nav" onclick="App.month(-1)" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav" onclick="App.month(1)" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nav" onclick="App.tab('settings')" aria-label="Ajustes">${GEAR}</button>
   </div>
   ${goalsCardHTML()}
   <div class="chips">${chips || '<span class="muted small">Sin actividades este mes todavía.</span>'}</div>
@@ -914,7 +944,8 @@ function viewStats() {
   const yActs = S.activities.filter(a => isDone(a) && a.date.startsWith(y));
   return `<div class="cal-head"><h1>${ymLabel(ym)}</h1>
     <button class="nav" onclick="App.statsMonth(-1)" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="nav" onclick="App.statsMonth(1)" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <button class="nav" onclick="App.statsMonth(1)" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nav" onclick="App.tab('settings')" aria-label="Ajustes">${GEAR}</button></div>
     ${summaryHTML(ym)}
     <button class="btn ghost" onclick="App.shareMonth()">${SHARE_ICON.replace('<svg ', '<svg width="20" height="20" ')} Compartir resumen del mes</button>
     ${progressListHTML()}
@@ -946,7 +977,7 @@ function viewSettings() {
       <p class="small muted">Si tras autorizar se abrió Safari en vez de la app, copia el código que te mostró y pégalo aquí.</p>
       <label>Código de autorización<input id="sv-code" autocomplete="off"></label><button class="btn sm ghost" onclick="App.stravaCode()">Usar código</button></details></div>`;
   }
-  return `<h1>Ajustes</h1>
+  return `<div class="cal-head"><button class="nav" onclick="App.tab('cal')" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></div>
   <h3>Actividades y colores</h3>
   <div class="list">${S.types.map(t => `<button class="li" style="--c:${t.color}" onclick="App.editType('${t.id}')"><span class="sw">${iconFor(t)}</span><b>${esc(t.name)}</b><span class="muted small">${S.activities.filter(a => a.typeId === t.id).length}</span><span class="chev">›</span></button>`).join('')}</div>
   <button class="btn ghost" onclick="App.editType()">+ Nuevo tipo de actividad</button>
@@ -1461,6 +1492,426 @@ const AppExtra = {
   }
 };
 
+const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>';
+/* ---------- amigos (Supabase) ---------- */
+const SB_URL = 'https://tqxdjwjtmfvnaoyrjzap.supabase.co';
+const SB_KEY = 'sb_publishable_-6p9G1Iyg3fEUoba9HvG-A_6Div66Yj';
+const SB_LIB = 'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const SB_STORE = 'mideporte.sb';
+let sb = null, sbP = null;
+function sbClient() {
+  if (sb) return Promise.resolve(sb);
+  if (!sbP) sbP = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = SB_LIB;
+    s.onload = () => {
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', storageKey: SB_STORE } });
+      sb.auth.onAuthStateChange((ev, session) => { SOC.user = session ? session.user : null; });
+      res(sb);
+    };
+    s.onerror = () => { sbP = null; s.remove(); rej(new Error('offline')); };
+    document.head.appendChild(s);
+  });
+  return sbP;
+}
+const SOC = { ready: false, user: null, me: null, follows: [], people: {}, feed: [], kudos: [], loading: false, err: '', results: null, q: '', friend: null, fMonth: '', fSel: '', fActs: {}, view: null };
+if (!S.social) S.social = { share: 'all', planned: true, notes: false, routes: false };
+
+const AV_COLORS = ['#ff5a36', '#2ec4b6', '#4361ee', '#a3e635', '#ff9f0a', '#c06cff', '#ff4d8d', '#22d3ee'];
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function avatar(p, big) {
+  const n = (p && (p.name || p.username)) || '?', c = AV_COLORS[parseInt(hashStr(p ? p.username || '' : ''), 36) % AV_COLORS.length];
+  return `<span class="av${big ? ' big' : ''}" style="--c:${c}">${esc(n.trim()[0].toUpperCase())}</span>`;
+}
+const pName = p => esc(p && (p.name || p.username) || 'Usuario');
+function relDay(ds) {
+  const d = Math.round((dateOf(today()) - dateOf(ds)) / 864e5);
+  return d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : d < 7 ? `Hace ${d} días` : fmtShort(ds);
+}
+function withTypes(types, fn) { const o = S.types; S.types = types || []; try { return fn(); } finally { S.types = o; } }
+const sbErr = e => {
+  const m = String((e && e.message) || e || '');
+  if (/Invalid login/i.test(m)) return 'Email o contraseña incorrectos';
+  if (/not confirmed/i.test(m)) return 'Todavía no has confirmado tu email. Mira tu correo (y la carpeta de spam).';
+  if (/already registered|already been registered/i.test(m)) return 'Ya hay una cuenta con ese email. Inicia sesión.';
+  if (/rate limit|too many/i.test(m)) return 'Demasiados intentos seguidos. Espera unos minutos.';
+  if (/Password should|weak/i.test(m)) return 'La contraseña es demasiado corta (mínimo 6 caracteres).';
+  if (/offline|Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sin conexión a internet';
+  return m || 'Algo ha fallado';
+};
+
+/* --- lo que se comparte de cada actividad --- */
+function pubAct(a) {
+  const c = S.social;
+  if (c.share === 'none') return null;
+  if (a.planned && !c.planned) return null;
+  if (c.share === 'calendar') { const p = { id: a.id, typeId: a.typeId, date: a.date, time: a.time || '' }; if (a.planned) p.planned = true; return p; }
+  const p = JSON.parse(JSON.stringify(a));
+  delete p.created;
+  if (!c.notes) delete p.notes;
+  if (p.run && !c.routes) delete p.run.polyline;
+  return p;
+}
+const pubTypes = () => S.types.map(({ id, name, color, kind, icon, emoji, goals }) => ({ id, name, color, kind, icon, emoji, goals }));
+
+let cloudT = null, cloudBusy = false, cloudAgain = false;
+function scheduleCloud() { if (!SOC.user) return; clearTimeout(cloudT); cloudT = setTimeout(cloudSync, 2500); }
+async function cloudSync() {
+  if (!SOC.user || !sb) return;
+  if (cloudBusy) { cloudAgain = true; return; }
+  cloudBusy = true;
+  try {
+    const me = SOC.user.id, want = {};
+    for (const a of S.activities) { const p = pubAct(a); if (!p) continue; p.h = hashStr(JSON.stringify(p)); want[a.id] = p; }
+    const have = {};
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from('activities').select('id,h:data->>h').eq('user_id', me).range(from, from + 999);
+      if (error) throw error;
+      data.forEach(r => have[r.id] = r.h);
+      if (data.length < 1000) break;
+    }
+    const now = new Date().toISOString();
+    const up = Object.values(want).filter(p => have[p.id] !== p.h).map(p => ({ user_id: me, id: p.id, date: p.date, data: p, updated_at: now }));
+    for (let i = 0; i < up.length; i += 200) { const { error } = await sb.from('activities').upsert(up.slice(i, i + 200)); if (error) throw error; }
+    const del = Object.keys(have).filter(id => !want[id]);
+    for (let i = 0; i < del.length; i += 100) { const { error } = await sb.from('activities').delete().eq('user_id', me).in('id', del.slice(i, i + 100)); if (error) throw error; }
+    const types = pubTypes();
+    if (SOC.me && (JSON.stringify(SOC.me.types) !== JSON.stringify(types) || SOC.me.share !== S.social.share)) {
+      const { error } = await sb.from('profiles').update({ types, share: S.social.share }).eq('id', me);
+      if (!error) { SOC.me.types = types; SOC.me.share = S.social.share; }
+    }
+    S.socialSync = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  } catch (e) { console.warn('cloudSync', e); }
+  finally { cloudBusy = false; if (cloudAgain) { cloudAgain = false; cloudSync(); } }
+}
+
+/* --- carga de datos sociales --- */
+async function socialStart() {
+  const back = /access_token=|error_description=/.test(location.hash);
+  if (!localStorage.getItem(SB_STORE) && !back) return;
+  try {
+    await sbClient();
+    const { data } = await sb.auth.getSession();
+    SOC.user = data.session ? data.session.user : null;
+    if (back) { history.replaceState(null, '', location.pathname); if (SOC.user) toast('¡Email confirmado! Ya puedes usar Amigos'); }
+    if (SOC.user) { await loadMe(); cloudSync(); if (ui.tab === 'friends') loadSocial(); }
+  } catch (e) {}
+  SOC.ready = true; if (ui.tab === 'friends') render();
+}
+async function loadMe() {
+  const { data } = await sb.from('profiles').select('*').eq('id', SOC.user.id).maybeSingle();
+  SOC.me = data;
+}
+async function loadSocial() {
+  if (!SOC.user) return;
+  SOC.loading = true; SOC.err = ''; if (ui.tab === 'friends') render();
+  try {
+    const me = SOC.user.id;
+    if (!SOC.me) await loadMe();
+    const f = await sb.from('follows').select('follower,followee,status,created_at').or(`follower.eq.${me},followee.eq.${me}`);
+    if (f.error) throw f.error;
+    SOC.follows = f.data;
+    const ids = [...new Set(f.data.flatMap(x => [x.follower, x.followee]).filter(id => id !== me))];
+    SOC.people = {};
+    if (ids.length) {
+      const p = await sb.from('profiles').select('id,username,name,types,share,approve').in('id', ids);
+      if (p.error) throw p.error;
+      p.data.forEach(x => SOC.people[x.id] = x);
+    }
+    const fol = following();
+    SOC.feed = []; SOC.kudos = [];
+    if (fol.length) {
+      const from = ymdOf(new Date(Date.now() - 45 * 864e5));
+      const a = await sb.from('activities').select('user_id,id,date,data,updated_at').in('user_id', fol).gte('date', from).lte('date', today()).order('date', { ascending: false }).order('updated_at', { ascending: false }).limit(150);
+      if (a.error) throw a.error;
+      SOC.feed = a.data.filter(r => !r.data.planned);
+      if (SOC.feed.length) {
+        const k = await sb.from('kudos').select('owner,act_id,user_id').in('act_id', SOC.feed.map(r => r.id));
+        if (!k.error) SOC.kudos = k.data;
+      }
+    }
+    // reacciones a mis actividades
+    const mk = await sb.from('kudos').select('owner,act_id,user_id,created_at').eq('owner', me).order('created_at', { ascending: false }).limit(30);
+    SOC.myKudos = mk.error ? [] : mk.data.filter(k => k.user_id !== me);
+  } catch (e) { SOC.err = sbErr(e); }
+  SOC.loading = false; if (ui.tab === 'friends') render();
+}
+const following = () => SOC.user ? SOC.follows.filter(f => f.follower === SOC.user.id && f.status === 'accepted').map(f => f.followee) : [];
+const followers = () => SOC.user ? SOC.follows.filter(f => f.followee === SOC.user.id && f.status === 'accepted').map(f => f.follower) : [];
+const requests = () => SOC.user ? SOC.follows.filter(f => f.followee === SOC.user.id && f.status === 'pending').map(f => f.follower) : [];
+const relOf = id => {
+  const me = SOC.user && SOC.user.id, f = SOC.follows.find(x => x.follower === me && x.followee === id);
+  return f ? f.status : null;
+};
+
+/* --- vistas --- */
+function feedActRow(r) {
+  const p = SOC.people[r.user_id] || {};
+  return withTypes(p.types, () => actRow(r.data)).replace(`App.show('${r.id}')`, `App.fShow('${r.user_id}','${r.id}')`);
+}
+function kudoBtn(owner, id) {
+  const ks = SOC.kudos.filter(k => k.owner === owner && k.act_id === id), mine = ks.some(k => k.user_id === SOC.user.id);
+  return `<button class="kudo${mine ? ' on' : ''}" onclick="App.kudo('${owner}','${id}')">🔥${ks.length ? ` <b>${ks.length}</b>` : ''}</button>`;
+}
+function viewFriends() {
+  let h = `<div class="cal-head"><h1>Amigos</h1>${SOC.user ? `<button class="nav" onclick="App.friendsRefresh()" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="nav" onclick="App.privacy()" aria-label="Privacidad">${GEAR}</button>` : ''}</div>`;
+  if (!SOC.user) {
+    if (localStorage.getItem(SB_STORE) && !SOC.ready) return h + `<div class="empty-box"><span class="spin"></span></div>`;
+    return h + `<div class="card hero-f"><div class="hf-ico">👥</div><b>Sigue a tus amigos</b><p class="muted small">Crea tu cuenta para ver las actividades y el calendario de tus amigos, y que ellos vean los tuyos. Tú decides qué compartes.</p>
+      <button class="btn" onclick="App.auth('signup')">Crear cuenta</button><button class="btn ghost" onclick="App.auth('login')">Ya tengo cuenta</button></div>`;
+  }
+  if (!SOC.me && !SOC.loading) return h + `<div class="empty-box">No se ha encontrado tu perfil.<br><button class="btn sm ghost" style="margin:10px auto 0" onclick="App.friendsRefresh()">Reintentar</button></div>`;
+  h += `<div class="me-row">${avatar(SOC.me)}<div style="flex:1"><b>${pName(SOC.me)}</b><div class="muted small">@${esc(SOC.me ? SOC.me.username : '')} · ${followers().length} seguidores · ${following().length} siguiendo</div></div></div>`;
+  h += `<div class="search"><input id="fq" placeholder="Buscar amigos por nombre o usuario" value="${esc(SOC.q)}" autocomplete="off" autocapitalize="none" onkeydown="if(event.key==='Enter')App.fSearch()"><button class="btn sm" onclick="App.fSearch()">Buscar</button></div>`;
+  if (SOC.results) {
+    h += `<h3>Resultados</h3>` + (SOC.results.length ? SOC.results.map(p => personRow(p)).join('') : `<div class="empty-box">No hay nadie con ese nombre.<br><span class="small">Pídele a tu amigo su nombre de usuario.</span></div>`);
+  }
+  const rq = requests();
+  if (rq.length) h += `<h3>Solicitudes · ${rq.length}</h3>` + rq.map(id => { const p = SOC.people[id] || {}; return `<div class="prow">${avatar(p)}<div class="pt"><b>${pName(p)}</b><span>@${esc(p.username || '')} quiere seguirte</span></div><button class="btn sm" onclick="App.fAccept('${id}')">Aceptar</button><button class="btn sm ghost" onclick="App.fReject('${id}')">✕</button></div>`; }).join('');
+  const fol = following();
+  if (fol.length) h += `<h3>Siguiendo</h3><div class="avs">${fol.map(id => { const p = SOC.people[id] || {}; return `<button onclick="App.friend('${id}')">${avatar(p, true)}<span>${pName(p).split(' ')[0]}</span></button>`; }).join('')}</div>`;
+  const mk = (SOC.myKudos || []).filter(k => S.activities.some(a => a.id === k.act_id)).slice(0, 5);
+  if (mk.length) h += `<h3>Reacciones a lo tuyo</h3><div class="card">${mk.map(k => { const p = SOC.people[k.user_id] || {}, a = S.activities.find(x => x.id === k.act_id); return `<div class="krow tap" onclick="App.show('${a.id}')">🔥 <b>${pName(p)}</b> <span class="muted">· ${esc(a.run && a.run.name ? a.run.name : a.stravaName || typeOf(a).name)} del ${fmtShort(a.date)}</span></div>`; }).join('')}</div>`;
+  h += `<h3>Actividad reciente</h3>`;
+  if (SOC.err) h += `<div class="empty-box">${esc(SOC.err)}<br><button class="btn sm ghost" style="margin:10px auto 0" onclick="App.friendsRefresh()">Reintentar</button></div>`;
+  else if (SOC.loading && !SOC.feed.length) h += `<div class="empty-box"><span class="spin"></span></div>`;
+  else if (!fol.length) h += `<div class="empty-box">Todavía no sigues a nadie.<br>Busca a tus amigos por su nombre de usuario.</div>`;
+  else if (!SOC.feed.length) h += `<div class="empty-box">Tus amigos no han registrado nada en las últimas semanas.</div>`;
+  else h += SOC.feed.map(r => { const p = SOC.people[r.user_id] || {}; return `<div class="fcard"><div class="fhead tap" onclick="App.friend('${r.user_id}')">${avatar(p)}<div><b>${pName(p)}</b><span>${relDay(r.date)}${r.data.time ? ' · ' + esc(r.data.time) : ''}</span></div></div>${feedActRow(r)}<div class="krow2">${kudoBtn(r.user_id, r.id)}</div></div>`; }).join('');
+  return h;
+}
+function personRow(p) {
+  const st = relOf(p.id);
+  const btn = st === 'accepted' ? `<button class="btn sm ghost" onclick="App.friend('${p.id}')">Ver</button>`
+    : st === 'pending' ? `<button class="btn sm ghost" onclick="App.fUnfollow('${p.id}')">Pendiente</button>`
+    : `<button class="btn sm" onclick="App.fFollow('${p.id}')">Seguir</button>`;
+  return `<div class="prow">${avatar(p)}<div class="pt"><b>${pName(p)}</b><span>@${esc(p.username)}</span></div>${btn}</div>`;
+}
+function friendHTML() {
+  const id = SOC.friend, p = SOC.people[id] || {}, acts = SOC.fActs[SOC.fMonth];
+  let h = `<div class="grab"></div><div class="sh-head"><span></span><button class="link" onclick="App.close()">Cerrar</button></div>
+  <div class="me-row" style="margin-top:0">${avatar(p, true)}<div style="flex:1"><b style="font-size:20px">${pName(p)}</b><div class="muted small">@${esc(p.username || '')}</div></div></div>`;
+  if (p.share === 'none') return h + `<div class="empty-box">${pName(p)} no está compartiendo sus actividades ahora mismo.</div>` + friendFoot(id);
+  const [y, m] = SOC.fMonth.split('-').map(Number);
+  const startDow = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate(), td = today();
+  const list = acts || [], byDay = {};
+  list.forEach(a => (byDay[a.date] = byDay[a.date] || []).push(a));
+  const cal = withTypes(p.types, () => {
+    const counts = {}; list.filter(isDone).forEach(a => counts[a.typeId] = (counts[a.typeId] || 0) + 1);
+    let cells = ['L','M','X','J','V','S','D'].map(d => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < startDow; i++) cells += '<div class="day empty"></div>';
+    for (let d = 1; d <= days; d++) {
+      const ds = `${SOC.fMonth}-${pad(d)}`, l = sortActs(byDay[ds] || []);
+      const fd = l.find(isDone), first = fd ? typeOf(fd).color : null;
+      const dots = l.slice(0, 4).map(a => a.planned ? `<i class="dot plan" style="--pc:${typeOf(a).color}"></i>` : `<i class="dot" style="background:${typeOf(a).color}"></i>`).join('');
+      cells += `<button class="day${ds === td ? ' today' : ''}${ds === SOC.fSel ? ' sel' : ''}${ds > td ? ' future' : ''}" style="${first ? `background:color-mix(in srgb,${first} 20%,var(--card2))` : ''}" onclick="App.fDay('${ds}')"><span>${d}</span><div class="dots">${dots}</div></button>`;
+    }
+    const chips = S.types.filter(t => counts[t.id]).map(t => `<span class="chip" style="--c:${t.color}"><i></i>${esc(t.name)} <b>${counts[t.id]}</b></span>`).join('');
+    const sel = sortActs(byDay[SOC.fSel] || []);
+    return { cells, chips, sel: sel.map(a => actRow(a).replace(`App.show('${a.id}')`, `App.fShow('${id}','${a.id}')`)).join('') };
+  });
+  h += `<div class="cal-head" style="margin-top:16px"><h1 style="font-size:22px">${ymLabel(SOC.fMonth)}</h1>
+    <button class="nav" onclick="App.fMonth(-1)" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav" onclick="App.fMonth(1)" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  if (!acts) return h + `<div class="empty-box"><span class="spin"></span></div>` + friendFoot(id);
+  h += `<div class="chips">${cal.chips || '<span class="muted small">Sin actividades este mes.</span>'}</div><div class="grid fgrid">${cal.cells}</div>
+  <div class="day-title"><h2>${SOC.fSel === td ? 'Hoy' : fmtLong(SOC.fSel)}</h2></div>
+  ${cal.sel || `<div class="empty-box">Nada este día.</div>`}`;
+  if (p.share === 'calendar') h += `<p class="small muted" style="text-align:center">${pName(p)} solo comparte su calendario, sin detalles.</p>`;
+  return h + friendFoot(id);
+}
+function friendFoot(id) { return `<button class="btn danger" style="margin-top:24px" onclick="App.fUnfollow('${id}', true)">Dejar de seguir</button>`; }
+function friendDetailHTML(owner, a) {
+  const p = SOC.people[owner] || {};
+  let h = withTypes(p.types, () => detailHTML(a));
+  h = h.replace(/<button class="btn[^"]*" onclick="App\.(edit|repeat|delAct|complete)\('[^']*'\)">[\s\S]*?<\/button>/g, '')
+    .replace(/ class="tap" onclick="App\.exProgress\([^"]*\)"/g, '')
+    .replace(/ <span style="color:var\(--accent\);text-transform:none;letter-spacing:0">· ver progreso ›<\/span>/g, '')
+    .replace('<button class="link" onclick="App.close()">Cerrar</button>', `<button class="link" onclick="App.fBack()">‹ Volver</button>`);
+  h = h.replace('<h2 style="margin:6px 0 2px">', `<div class="fhead" style="margin:10px 0 4px">${avatar(p)}<div><b>${pName(p)}</b><span>@${esc(p.username || '')}</span></div></div><h2 style="margin:6px 0 2px">`);
+  if (!a.planned && p.share !== 'calendar') h += `<div class="krow2" style="margin-top:14px">${kudoBtn(owner, a.id)}</div>`;
+  return h;
+}
+function authHTML(mode) {
+  const su = mode === 'signup';
+  return `<div class="grab"></div><div class="sh-head"><b>${su ? 'Crear cuenta' : 'Iniciar sesión'}</b><button class="link" onclick="App.close()">Cerrar</button></div>
+  ${su ? `<label>Tu nombre<input id="au-name" placeholder="Ej. Javi Domínguez" autocomplete="name"></label>
+  <label>Nombre de usuario<input id="au-user" placeholder="Ej. javi_dm" autocapitalize="none" autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')"></label>
+  <p class="small muted" style="margin:4px 2px 0">Así te buscarán tus amigos. De 3 a 20 letras, números, punto o guion bajo.</p>` : ''}
+  <label>Email<input id="au-email" type="email" inputmode="email" autocapitalize="none" autocomplete="email" placeholder="tu@email.com"></label>
+  <label>Contraseña<input id="au-pass" type="password" autocomplete="${su ? 'new-password' : 'current-password'}" placeholder="${su ? 'Mínimo 6 caracteres' : ''}"></label>
+  <div id="au-msg" class="small" style="color:var(--bad);margin-top:8px;min-height:18px"></div>
+  <button class="btn" id="au-go" onclick="App.doAuth('${mode}')">${su ? 'Crear cuenta' : 'Entrar'}</button>
+  <button class="link" style="display:block;margin:12px auto 0" onclick="App.auth('${su ? 'login' : 'signup'}')">${su ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Créala'}</button>`;
+}
+function privacyHTML() {
+  const c = S.social, fl = followers();
+  const opt = (v, l) => `<option value="${v}"${c.share === v ? ' selected' : ''}>${l}</option>`;
+  const tg = (k, l, sub, on, fn) => `<label class="switch-row"><span>${l}${sub ? `<br><small>${sub}</small>` : ''}</span><input type="checkbox" class="tgl" ${on ? 'checked' : ''} onchange="${fn || `App.socSet('${k}',this.checked)`}"></label>`;
+  return `<div class="grab"></div><div class="sh-head"><b>Privacidad</b><button class="link" onclick="App.close()">Cerrar</button></div>
+  <label>Qué ven tus seguidores<select onchange="App.socSet('share',this.value)">${opt('all', 'Todo (actividades con detalles)')}${opt('calendar', 'Solo el calendario (sin detalles)')}${opt('none', 'Nada')}</select></label>
+  ${c.share !== 'none' ? tg('planned', 'Actividades planificadas', 'Para que sepan cuándo vas a entrenar', c.planned) : ''}
+  ${c.share === 'all' ? tg('notes', 'Notas', '', c.notes) + tg('routes', 'Mapa de las carreras', 'Ojo: puede mostrar dónde vives', c.routes) : ''}
+  ${tg('approve', 'Aprobar seguidores', 'Si lo quitas, cualquiera podrá seguirte sin pedir permiso', SOC.me ? SOC.me.approve : true, 'App.socApprove(this.checked)')}
+  <p class="small muted">El peso corporal y las fotos de las máquinas nunca se comparten.</p>
+  <h3>Seguidores · ${fl.length}</h3>
+  ${fl.length ? fl.map(id => { const p = SOC.people[id] || {}; return `<div class="prow">${avatar(p)}<div class="pt"><b>${pName(p)}</b><span>@${esc(p.username || '')}</span></div><button class="btn sm ghost" onclick="App.fReject('${id}', true)">Quitar</button></div>`; }).join('') : '<p class="small muted">Nadie te sigue todavía.</p>'}
+  <h3>Cuenta</h3>
+  <p class="small muted" style="margin:0">Conectado como ${esc(SOC.user ? SOC.user.email : '')}</p>
+  <button class="btn ghost" onclick="App.logout()">Cerrar sesión</button>
+  <button class="btn danger" onclick="App.deleteAccount()">Borrar mi cuenta de amigos</button>
+  <p class="small muted">Borrar la cuenta elimina tu perfil y lo que compartes. Tus datos de este iPhone no se tocan.</p>`;
+}
+
+const AppSocial = {
+  async friendsTab() { ui.tab = 'friends'; render(); window.scrollTo(0, 0); if (SOC.user) loadSocial(); },
+  friendsRefresh() { if (SOC.user) { loadSocial(); cloudSync(); } },
+  auth(mode) { openSheet(authHTML(mode)); },
+  async doAuth(mode) {
+    const v = id => (($('#' + id) || {}).value || '').trim(), msg = t => { $('#au-msg').textContent = t; };
+    const email = v('au-email'), pass = $('#au-pass').value, btn = $('#au-go');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg('Escribe un email válido');
+    if (pass.length < 6) return msg('La contraseña debe tener al menos 6 caracteres');
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+    try {
+      await sbClient();
+      if (mode === 'signup') {
+        const name = v('au-name'), username = v('au-user').toLowerCase();
+        if (!name) throw new Error('Escribe tu nombre');
+        if (!/^[a-z0-9_.]{3,20}$/.test(username)) throw new Error('El nombre de usuario debe tener de 3 a 20 letras, números, punto o guion bajo');
+        const fr = await sb.rpc('username_free', { u: username });
+        if (fr.error) throw fr.error;
+        if (!fr.data) throw new Error('Ese nombre de usuario ya está cogido. Prueba otro.');
+        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { username, name }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (!data.session) {
+          refreshSheet(`<div class="grab"></div><div class="sh-head"><b>Revisa tu correo</b><button class="link" onclick="App.close()">Cerrar</button></div>
+            <div class="celebrate"><div style="font-size:52px">📩</div><p>Te hemos enviado un email a <b>${esc(email)}</b>. Pulsa el enlace para confirmar tu cuenta (mira también en spam).</p><p class="muted small">Después vuelve a esta app e inicia sesión.</p></div>
+            <button class="btn" onclick="App.auth('login')">Ya lo he confirmado: iniciar sesión</button>`);
+          return;
+        }
+        SOC.user = data.session.user;
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
+        SOC.user = data.user;
+      }
+      SOC.ready = true; closeSheet();
+      await loadMe(); toast(`¡Hola, ${SOC.me ? SOC.me.name || SOC.me.username : ''}!`);
+      cloudSync(); ui.tab = 'friends'; render(); loadSocial();
+    } catch (e) {
+      msg(sbErr(e)); btn.disabled = false; btn.textContent = mode === 'signup' ? 'Crear cuenta' : 'Entrar';
+    }
+  },
+  async logout() {
+    if (!await ask('¿Cerrar sesión? Tus amigos seguirán viendo lo que ya has compartido.', 'Cerrar sesión', false)) return;
+    try { await sb.auth.signOut(); } catch (e) {}
+    Object.assign(SOC, { user: null, me: null, follows: [], people: {}, feed: [], kudos: [], results: null });
+    localStorage.removeItem(SB_STORE); closeSheet(); render();
+  },
+  async deleteAccount() {
+    if (!await ask('¿Borrar tu cuenta de amigos? Se elimina tu perfil, a quién sigues y todo lo que has compartido. No se puede deshacer. Tus datos de este iPhone no se tocan.', 'Borrar cuenta')) return;
+    const { error } = await sb.rpc('delete_me');
+    if (error) return toast(sbErr(error));
+    try { await sb.auth.signOut(); } catch (e) {}
+    Object.assign(SOC, { user: null, me: null, follows: [], people: {}, feed: [], kudos: [], results: null });
+    localStorage.removeItem(SB_STORE); closeSheet(); render(); toast('Cuenta borrada');
+  },
+  async fSearch() {
+    const raw = ($('#fq').value || '').trim(); SOC.q = raw;
+    const q = raw.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_.áéíóúüñ ]/gi, '');
+    if (q.length < 2) { SOC.results = null; render(); return toast('Escribe al menos 2 letras'); }
+    const { data, error } = await sb.from('profiles').select('id,username,name,types,share,approve').or(`username.ilike.${q}%,name.ilike.%${q}%`).neq('id', SOC.user.id).limit(20);
+    if (error) return toast(sbErr(error));
+    data.forEach(p => SOC.people[p.id] = { ...SOC.people[p.id], ...p });
+    SOC.results = data; render();
+  },
+  async fFollow(id) {
+    const p = SOC.people[id] || {}, status = p.approve === false ? 'accepted' : 'pending';
+    const { error } = await sb.from('follows').insert({ follower: SOC.user.id, followee: id, status });
+    if (error) return toast(sbErr(error));
+    toast(status === 'pending' ? 'Solicitud enviada' : `Ahora sigues a ${p.name || p.username}`);
+    loadSocial();
+  },
+  async fUnfollow(id, confirmIt) {
+    const p = SOC.people[id] || {};
+    if (confirmIt && !await ask(`¿Dejar de seguir a ${p.name || p.username}?`, 'Dejar de seguir')) return;
+    const { error } = await sb.from('follows').delete().eq('follower', SOC.user.id).eq('followee', id);
+    if (error) return toast(sbErr(error));
+    if (confirmIt) closeSheet();
+    loadSocial();
+  },
+  async fAccept(id) {
+    const { error } = await sb.from('follows').update({ status: 'accepted' }).eq('follower', id).eq('followee', SOC.user.id);
+    if (error) return toast(sbErr(error));
+    const p = SOC.people[id] || {};
+    toast(`${p.name || p.username} ya puede ver tus actividades`);
+    if (!relOf(id) && await ask(`¿Quieres seguir tú también a ${p.name || p.username}?`, 'Seguir', false)) return AppSocial.fFollow(id);
+    loadSocial();
+  },
+  async fReject(id, fromPrivacy) {
+    const { error } = await sb.from('follows').delete().eq('follower', id).eq('followee', SOC.user.id);
+    if (error) return toast(sbErr(error));
+    SOC.follows = SOC.follows.filter(f => !(f.follower === id && f.followee === SOC.user.id));
+    if (fromPrivacy) refreshSheet(privacyHTML());
+    loadSocial();
+  },
+  async friend(id) {
+    SOC.friend = id; SOC.fMonth = today().slice(0, 7); SOC.fSel = today(); SOC.fActs = {};
+    SOC.view = 'friend'; openSheet(friendHTML());
+    await AppSocial.fLoadMonth();
+  },
+  async fLoadMonth() {
+    const id = SOC.friend, ym = SOC.fMonth, [y, m] = ym.split('-').map(Number);
+    if (!SOC.fActs[ym]) {
+      const { data, error } = await sb.from('activities').select('id,date,data').eq('user_id', id).gte('date', ym + '-01').lte('date', `${ym}-${pad(new Date(y, m, 0).getDate())}`);
+      if (error) { toast(sbErr(error)); SOC.fActs[ym] = []; } else SOC.fActs[ym] = data.map(r => r.data);
+      if (SOC.fActs[ym].length) {
+        const k = await sb.from('kudos').select('owner,act_id,user_id').eq('owner', id).in('act_id', SOC.fActs[ym].map(a => a.id));
+        if (!k.error) { SOC.kudos = SOC.kudos.filter(x => x.owner !== id || !SOC.fActs[ym].some(a => a.id === x.act_id)).concat(k.data); }
+      }
+    }
+    if (SOC.view === 'friend' && SOC.friend === id) refreshSheet(friendHTML());
+  },
+  fMonth(d) { SOC.fMonth = addMonths(SOC.fMonth, d); SOC.fSel = SOC.fMonth === today().slice(0, 7) ? today() : SOC.fMonth + '-01'; refreshSheet(friendHTML()); AppSocial.fLoadMonth(); },
+  fDay(ds) { SOC.fSel = ds; refreshSheet(friendHTML()); },
+  fShow(owner, id) {
+    let a = null;
+    Object.values(SOC.fActs).forEach(l => l.forEach(x => { if (x.id === id && SOC.friend === owner) a = x; }));
+    const fr = SOC.feed.find(r => r.user_id === owner && r.id === id); if (!a && fr) a = fr.data;
+    if (!a) return;
+    const fromFriend = SOC.view === 'friend' && SOC.friend === owner;
+    SOC.view = fromFriend ? 'fdetail' : 'fdetail-feed'; SOC.detail = { owner, id };
+    const p = SOC.people[owner] || {}, t = withTypes(p.types, () => typeOf(a));
+    const html = friendDetailHTML(owner, a), after = a.run && a.run.polyline ? () => mountMap(a.run.polyline, t.color) : null;
+    if ($('#sheet').classList.contains('on')) { refreshSheet(html); $('#sheet').scrollTop = 0; if (after) setTimeout(after, 50); }
+    else openSheet(html, after);
+  },
+  fBack() {
+    if (SOC.view === 'fdetail') { SOC.view = 'friend'; refreshSheet(friendHTML()); $('#sheet').scrollTop = 0; }
+    else closeSheet();
+  },
+  async kudo(owner, id) {
+    const me = SOC.user.id, mine = SOC.kudos.find(k => k.owner === owner && k.act_id === id && k.user_id === me);
+    if (mine) { SOC.kudos = SOC.kudos.filter(k => k !== mine); } else { SOC.kudos.push({ owner, act_id: id, user_id: me }); if (navigator.vibrate) navigator.vibrate(15); }
+    const redraw = () => { if (ui.tab === 'friends') render(); if (SOC.view && SOC.view.startsWith('fdetail') && $('#sheet').classList.contains('on')) { const d = SOC.detail; AppSocial.fShowRefresh(d.owner, d.id); } };
+    redraw();
+    const { error } = mine ? await sb.from('kudos').delete().eq('owner', owner).eq('act_id', id).eq('user_id', me)
+      : await sb.from('kudos').insert({ owner, act_id: id, user_id: me });
+    if (error) { toast(sbErr(error)); if (mine) SOC.kudos.push(mine); else SOC.kudos = SOC.kudos.filter(k => !(k.owner === owner && k.act_id === id && k.user_id === me)); redraw(); }
+  },
+  fShowRefresh(owner, id) {
+    const el = $('#sheet .krow2'); if (!el) return;
+    el.innerHTML = kudoBtn(owner, id);
+  },
+  privacy() { SOC.view = 'privacy'; openSheet(privacyHTML()); },
+  socSet(k, v) { S.social[k] = v; save(); refreshSheet(privacyHTML()); cloudSync(); toast('Guardado. Se actualiza en unos segundos'); },
+  async socApprove(v) {
+    const { error } = await sb.from('profiles').update({ approve: v }).eq('id', SOC.user.id);
+    if (error) { toast(sbErr(error)); return refreshSheet(privacyHTML()); }
+    SOC.me.approve = v;
+  },
+};
+
 /* ---------- acciones ---------- */
 const App = {
   tab(t) { ui.tab = t; render(); window.scrollTo(0, 0); },
@@ -1698,7 +2149,7 @@ const App = {
     }).catch(() => toast('Archivo no válido'));
   }
 };
-Object.assign(App, AppExtra);
+Object.assign(App, AppExtra, AppSocial);
 window.App = App; window.toast = toast;
 
 /* ---------- resumen automático de fin de mes ---------- */
@@ -1726,6 +2177,7 @@ function monthlyRecap() {
     if (pd && pd.gym && typeById(pd.typeId)) { draft = pd; openSheet(formHTML()); toast('Entrenamiento en curso recuperado'); resumed = true; }
   } catch (e) { localStorage.removeItem(DKEY); }
   if (!resumed && !monthlyRecap()) backupCheck();
+  socialStart();
   if (S.strava.refreshToken && (!S.strava.lastSync || Date.now() - S.strava.lastSync > 30 * 60 * 1000)) stravaSync(false);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && S.strava.refreshToken && Date.now() - (S.strava.lastSync || 0) > 30 * 60 * 1000) stravaSync(false);
