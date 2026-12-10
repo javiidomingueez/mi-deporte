@@ -23,7 +23,8 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-s
 body{padding-top:var(--st);overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;cursor:pointer}
-#view{padding:6px 16px calc(100px + var(--sb));max-width:640px;margin:0 auto}
+#view{padding:6px 16px calc(100px + var(--sb));max-width:640px;margin:0 auto;box-sizing:border-box;min-height:calc(100vh - var(--st));min-height:calc(100lvh - var(--st))}
+html{min-height:100%;background:var(--bg)}
 h1{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:12px 0 14px}
 h2{font-size:20px;font-weight:700;margin:26px 0 10px;letter-spacing:-.01em}
 h3{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
