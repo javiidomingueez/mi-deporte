@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +20,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html,body,button,a,label,input,select,textarea{touch-action:manipulation}
 body{padding-top:var(--st);overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -129,7 +130,7 @@ textarea{min-height:80px;resize:vertical}
 .set .icon{width:26px}
 .rest-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px}
 .rest-row svg{width:16px;height:16px}
-select.mini{width:auto;margin:0;padding:6px 28px 6px 10px;font-size:15px;border-radius:10px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px}
+select.mini{width:auto;margin:0;padding:6px 28px 6px 10px;font-size:16px;border-radius:10px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px}
 /* temporizador de descanso */
 #restbar{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));max-width:620px;margin:0 auto;z-index:30;background:#20242d;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55);display:none;border:1px solid #30353f}
 #restbar.on{display:block}
@@ -2285,6 +2286,9 @@ function monthlyRecap() {
 }
 
 /* ---------- arranque ---------- */
+// sin zoom: ni doble toque ni pellizco
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
 (async function init() {
   if (S.lastSummary === undefined) { S.lastSummary = monthActs(today().slice(0, 7)).length ? null : today().slice(0, 7); }
   render();
